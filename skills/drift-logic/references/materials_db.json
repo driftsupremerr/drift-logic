@@ -1,0 +1,715 @@
+{
+  "schema_version": "1.0",
+  "description": "SI physics defaults, object-form geometry modifiers, and PBR/SFX mappings for automatic object categorization.",
+  "materials": {
+    "glass": {
+      "physics_class": "brittle_rigid",
+      "density_kg_m3": 2500.0,
+      "restitution": 0.25,
+      "friction_static": 0.4,
+      "friction_dynamic": 0.25,
+      "rolling_friction": 0.01,
+      "linear_damping": 0.02,
+      "angular_damping": 0.03,
+      "fracture_threshold_impulse_ns": 1.8,
+      "pbr": {
+        "roughness": 0.05,
+        "metallic": 0.0,
+        "ior": 1.52,
+        "transmission": 0.95,
+        "sound_class": "glass_clink_shatter"
+      }
+    },
+    "ceramic": {
+      "physics_class": "brittle_rigid",
+      "density_kg_m3": 2300.0,
+      "restitution": 0.2,
+      "friction_static": 0.5,
+      "friction_dynamic": 0.35,
+      "rolling_friction": 0.02,
+      "linear_damping": 0.02,
+      "angular_damping": 0.03,
+      "fracture_threshold_impulse_ns": 2.5,
+      "pbr": {
+        "roughness": 0.15,
+        "metallic": 0.0,
+        "ior": 1.54,
+        "transmission": 0.0,
+        "sound_class": "ceramic_snap_crack"
+      }
+    },
+    "ice": {
+      "physics_class": "brittle_rigid",
+      "density_kg_m3": 917.0,
+      "restitution": 0.15,
+      "friction_static": 0.05,
+      "friction_dynamic": 0.02,
+      "rolling_friction": 0.005,
+      "linear_damping": 0.01,
+      "angular_damping": 0.02,
+      "fracture_threshold_impulse_ns": 1.2,
+      "pbr": {
+        "roughness": 0.08,
+        "metallic": 0.0,
+        "ior": 1.31,
+        "transmission": 0.85,
+        "sound_class": "ice_crack_slide"
+      }
+    },
+    "wood_hard": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 700.0,
+      "restitution": 0.35,
+      "friction_static": 0.55,
+      "friction_dynamic": 0.4,
+      "rolling_friction": 0.03,
+      "linear_damping": 0.04,
+      "angular_damping": 0.05,
+      "pbr": {
+        "roughness": 0.55,
+        "metallic": 0.0,
+        "ior": 1.5,
+        "transmission": 0.0,
+        "sound_class": "wood_knock_clack"
+      }
+    },
+    "wood_balsa": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 160.0,
+      "restitution": 0.25,
+      "friction_static": 0.6,
+      "friction_dynamic": 0.45,
+      "rolling_friction": 0.04,
+      "linear_damping": 0.08,
+      "angular_damping": 0.1,
+      "pbr": {
+        "roughness": 0.72,
+        "metallic": 0.0,
+        "ior": 1.5,
+        "transmission": 0.0,
+        "sound_class": "light_wood_tap"
+      }
+    },
+    "steel": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 7850.0,
+      "restitution": 0.45,
+      "friction_static": 0.42,
+      "friction_dynamic": 0.3,
+      "rolling_friction": 0.005,
+      "linear_damping": 0.01,
+      "angular_damping": 0.02,
+      "pbr": {
+        "roughness": 0.25,
+        "metallic": 1.0,
+        "ior": 2.5,
+        "transmission": 0.0,
+        "sound_class": "metal_clang_ring"
+      }
+    },
+    "copper": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 8960.0,
+      "restitution": 0.38,
+      "friction_static": 0.5,
+      "friction_dynamic": 0.35,
+      "rolling_friction": 0.008,
+      "linear_damping": 0.01,
+      "angular_damping": 0.02,
+      "pbr": {
+        "roughness": 0.22,
+        "metallic": 1.0,
+        "ior": 1.1,
+        "transmission": 0.0,
+        "sound_class": "copper_chime_clink"
+      }
+    },
+    "aluminum": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 2700.0,
+      "restitution": 0.4,
+      "friction_static": 0.45,
+      "friction_dynamic": 0.32,
+      "rolling_friction": 0.008,
+      "linear_damping": 0.02,
+      "angular_damping": 0.03,
+      "pbr": {
+        "roughness": 0.3,
+        "metallic": 1.0,
+        "ior": 1.4,
+        "transmission": 0.0,
+        "sound_class": "hollow_metal_ping"
+      }
+    },
+    "stone": {
+      "physics_class": "brittle_rigid",
+      "density_kg_m3": 2600.0,
+      "restitution": 0.15,
+      "friction_static": 0.7,
+      "friction_dynamic": 0.6,
+      "rolling_friction": 0.04,
+      "linear_damping": 0.03,
+      "angular_damping": 0.04,
+      "fracture_threshold_impulse_ns": 35.0,
+      "pbr": {
+        "roughness": 0.8,
+        "metallic": 0.0,
+        "ior": 1.55,
+        "transmission": 0.0,
+        "sound_class": "stone_thud_scrape"
+      }
+    },
+    "brick": {
+      "physics_class": "brittle_rigid",
+      "density_kg_m3": 1920.0,
+      "restitution": 0.12,
+      "friction_static": 0.75,
+      "friction_dynamic": 0.65,
+      "rolling_friction": 0.05,
+      "linear_damping": 0.04,
+      "angular_damping": 0.05,
+      "fracture_threshold_impulse_ns": 18.0,
+      "pbr": {
+        "roughness": 0.88,
+        "metallic": 0.0,
+        "ior": 1.55,
+        "transmission": 0.0,
+        "sound_class": "brick_crunch_thud"
+      }
+    },
+    "plastic_hard": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 1150.0,
+      "restitution": 0.5,
+      "friction_static": 0.35,
+      "friction_dynamic": 0.25,
+      "rolling_friction": 0.015,
+      "linear_damping": 0.04,
+      "angular_damping": 0.05,
+      "pbr": {
+        "roughness": 0.32,
+        "metallic": 0.0,
+        "ior": 1.49,
+        "transmission": 0.0,
+        "sound_class": "plastic_clack"
+      }
+    },
+    "cardboard": {
+      "physics_class": "rigid_body",
+      "density_kg_m3": 680.0,
+      "restitution": 0.12,
+      "friction_static": 0.65,
+      "friction_dynamic": 0.55,
+      "rolling_friction": 0.06,
+      "linear_damping": 0.12,
+      "angular_damping": 0.14,
+      "pbr": {
+        "roughness": 0.9,
+        "metallic": 0.0,
+        "ior": 1.45,
+        "transmission": 0.0,
+        "sound_class": "cardboard_thump"
+      }
+    },
+    "rubber": {
+      "physics_class": "deformable_elastic",
+      "density_kg_m3": 1150.0,
+      "restitution": 0.82,
+      "friction_static": 0.9,
+      "friction_dynamic": 0.75,
+      "rolling_friction": 0.025,
+      "linear_damping": 0.04,
+      "angular_damping": 0.06,
+      "damping_ratio": 0.12,
+      "pbr": {
+        "roughness": 0.65,
+        "metallic": 0.0,
+        "ior": 1.52,
+        "transmission": 0.0,
+        "sound_class": "rubber_boing_thump"
+      }
+    },
+    "jelly": {
+      "physics_class": "deformable_elastic",
+      "density_kg_m3": 1050.0,
+      "restitution": 0.45,
+      "friction_static": 0.3,
+      "friction_dynamic": 0.18,
+      "rolling_friction": 0.02,
+      "linear_damping": 0.08,
+      "angular_damping": 0.1,
+      "damping_ratio": 0.18,
+      "youngs_modulus_pa": 15000.0,
+      "pbr": {
+        "roughness": 0.08,
+        "metallic": 0.0,
+        "ior": 1.36,
+        "transmission": 0.8,
+        "sound_class": "soft_wobble_squish"
+      }
+    },
+    "foam": {
+      "physics_class": "deformable_elastic",
+      "density_kg_m3": 45.0,
+      "restitution": 0.3,
+      "friction_static": 0.75,
+      "friction_dynamic": 0.65,
+      "rolling_friction": 0.08,
+      "linear_damping": 0.2,
+      "angular_damping": 0.22,
+      "damping_ratio": 0.45,
+      "youngs_modulus_pa": 40000.0,
+      "pbr": {
+        "roughness": 0.92,
+        "metallic": 0.0,
+        "ior": 1.2,
+        "transmission": 0.0,
+        "sound_class": "soft_muffled_thud"
+      }
+    },
+    "silk": {
+      "physics_class": "cloth_thin_shell",
+      "areal_density_kg_m2": 0.08,
+      "restitution": 0.02,
+      "friction_static": 0.3,
+      "friction_dynamic": 0.2,
+      "linear_damping": 0.35,
+      "bending_stiffness": 0.05,
+      "stretch_stiffness": 0.85,
+      "air_drag": 1.4,
+      "recommended_substeps": 24,
+      "pbr": {
+        "roughness": 0.28,
+        "metallic": 0.0,
+        "ior": 1.54,
+        "transmission": 0.05,
+        "sound_class": "cloth_flutter_whoosh"
+      }
+    },
+    "cotton": {
+      "physics_class": "cloth_thin_shell",
+      "areal_density_kg_m2": 0.18,
+      "restitution": 0.05,
+      "friction_static": 0.5,
+      "friction_dynamic": 0.4,
+      "linear_damping": 0.28,
+      "bending_stiffness": 0.25,
+      "stretch_stiffness": 0.9,
+      "air_drag": 1.1,
+      "recommended_substeps": 18,
+      "pbr": {
+        "roughness": 0.82,
+        "metallic": 0.0,
+        "ior": 1.5,
+        "transmission": 0.0,
+        "sound_class": "cloth_rustle"
+      }
+    },
+    "denim": {
+      "physics_class": "cloth_thin_shell",
+      "areal_density_kg_m2": 0.4,
+      "restitution": 0.05,
+      "friction_static": 0.65,
+      "friction_dynamic": 0.55,
+      "linear_damping": 0.22,
+      "bending_stiffness": 0.6,
+      "stretch_stiffness": 0.95,
+      "air_drag": 0.9,
+      "recommended_substeps": 16,
+      "pbr": {
+        "roughness": 0.88,
+        "metallic": 0.0,
+        "ior": 1.5,
+        "transmission": 0.0,
+        "sound_class": "heavy_fabric_flap"
+      }
+    },
+    "paper": {
+      "physics_class": "cloth_thin_shell",
+      "areal_density_kg_m2": 0.08,
+      "restitution": 0.05,
+      "friction_static": 0.45,
+      "friction_dynamic": 0.35,
+      "linear_damping": 0.45,
+      "bending_stiffness": 0.55,
+      "stretch_stiffness": 0.98,
+      "air_drag": 1.8,
+      "recommended_substeps": 16,
+      "pbr": {
+        "roughness": 0.85,
+        "metallic": 0.0,
+        "ior": 1.5,
+        "transmission": 0.0,
+        "sound_class": "paper_flutter_crinkle"
+      }
+    },
+    "rope": {
+      "physics_class": "rope_cable",
+      "linear_density_kg_m": 0.12,
+      "restitution": 0.05,
+      "friction_static": 0.65,
+      "friction_dynamic": 0.55,
+      "linear_damping": 0.15,
+      "stretch_stiffness": 0.92,
+      "bending_stiffness": 0.15,
+      "recommended_substeps": 24,
+      "pbr": {
+        "roughness": 0.92,
+        "metallic": 0.0,
+        "ior": 1.5,
+        "transmission": 0.0,
+        "sound_class": "rope_creak_whip"
+      }
+    },
+    "water": {
+      "physics_class": "liquid_fluid",
+      "density_kg_m3": 1000.0,
+      "viscosity_pa_s": 0.001,
+      "surface_tension_n_m": 0.072,
+      "restitution": 0.05,
+      "friction_dynamic": 0.02,
+      "pbr": {
+        "roughness": 0.02,
+        "metallic": 0.0,
+        "ior": 1.333,
+        "transmission": 0.98,
+        "sound_class": "water_splash_pour"
+      }
+    },
+    "honey": {
+      "physics_class": "liquid_fluid",
+      "density_kg_m3": 1420.0,
+      "viscosity_pa_s": 5.0,
+      "surface_tension_n_m": 0.065,
+      "restitution": 0.0,
+      "friction_dynamic": 0.4,
+      "pbr": {
+        "roughness": 0.04,
+        "metallic": 0.0,
+        "ior": 1.49,
+        "transmission": 0.85,
+        "sound_class": "thick_ooze_drip"
+      }
+    },
+    "oil": {
+      "physics_class": "liquid_fluid",
+      "density_kg_m3": 900.0,
+      "viscosity_pa_s": 0.08,
+      "surface_tension_n_m": 0.032,
+      "restitution": 0.02,
+      "friction_dynamic": 0.05,
+      "pbr": {
+        "roughness": 0.03,
+        "metallic": 0.0,
+        "ior": 1.47,
+        "transmission": 0.75,
+        "sound_class": "liquid_glug"
+      }
+    },
+    "smoke": {
+      "physics_class": "gas_smoke_fire",
+      "density_kg_m3": 0.9,
+      "buoyancy_factor": 1.5,
+      "temperature_k": 450.0,
+      "dissipation_s": 3.5,
+      "turbulence_curl": 0.45,
+      "pbr": {
+        "roughness": 1.0,
+        "metallic": 0.0,
+        "ior": 1.0,
+        "transmission": 0.0,
+        "sound_class": "soft_whoosh_hiss"
+      }
+    },
+    "fire": {
+      "physics_class": "gas_smoke_fire",
+      "density_kg_m3": 0.35,
+      "buoyancy_factor": 3.2,
+      "temperature_k": 1400.0,
+      "dissipation_s": 1.2,
+      "turbulence_curl": 0.85,
+      "pbr": {
+        "roughness": 1.0,
+        "metallic": 0.0,
+        "ior": 1.0,
+        "transmission": 0.0,
+        "sound_class": "fire_roar_crackle"
+      }
+    },
+    "sand": {
+      "physics_class": "granular_debris",
+      "density_kg_m3": 1600.0,
+      "grain_radius_m": 0.002,
+      "angle_of_repose_deg": 34.0,
+      "restitution": 0.05,
+      "friction_static": 0.65,
+      "friction_dynamic": 0.55,
+      "linear_damping": 0.25,
+      "pbr": {
+        "roughness": 0.92,
+        "metallic": 0.0,
+        "ior": 1.54,
+        "transmission": 0.0,
+        "sound_class": "sand_pour_shush"
+      }
+    },
+    "snow": {
+      "physics_class": "granular_debris",
+      "density_kg_m3": 300.0,
+      "grain_radius_m": 0.004,
+      "angle_of_repose_deg": 45.0,
+      "restitution": 0.02,
+      "friction_static": 0.45,
+      "friction_dynamic": 0.3,
+      "linear_damping": 0.35,
+      "pbr": {
+        "roughness": 0.78,
+        "metallic": 0.0,
+        "ior": 1.31,
+        "transmission": 0.15,
+        "sound_class": "snow_crunch_poof"
+      }
+    }
+  },
+  "object_presets": {
+    "bowling ball": {
+      "material": "plastic_hard",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 7.26,
+      "dimensions_m": {"radius": 0.1085},
+      "collision_shape": "SPHERE",
+      "is_hollow_or_concave": false,
+      "restitution": 0.18,
+      "rolling_friction": 0.008
+    },
+    "basketball": {
+      "material": "rubber",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 0.625,
+      "dimensions_m": {"radius": 0.121},
+      "collision_shape": "SPHERE",
+      "is_hollow_or_concave": false,
+      "restitution": 0.78,
+      "rolling_friction": 0.015,
+      "air_drag_cd": 0.54
+    },
+    "tennis ball": {
+      "material": "rubber",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 0.058,
+      "dimensions_m": {"radius": 0.0335},
+      "collision_shape": "SPHERE",
+      "is_hollow_or_concave": false,
+      "restitution": 0.75,
+      "friction_static": 0.7,
+      "air_drag_cd": 0.55
+    },
+    "marble": {
+      "material": "glass",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 0.0055,
+      "dimensions_m": {"radius": 0.008},
+      "collision_shape": "SPHERE",
+      "is_hollow_or_concave": false,
+      "restitution": 0.85,
+      "rolling_friction": 0.004
+    },
+    "domino": {
+      "material": "wood_hard",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 0.02,
+      "dimensions_m": {"width": 0.024, "depth": 0.008, "height": 0.048},
+      "collision_shape": "BOX",
+      "is_hollow_or_concave": false,
+      "restitution": 0.25,
+      "friction_static": 0.55
+    },
+    "cup": {
+      "material": "glass",
+      "physics_class": "brittle_rigid",
+      "typical_mass_kg": 0.22,
+      "dimensions_m": {"radius": 0.04, "height": 0.11, "wall_thickness": 0.003},
+      "collision_shape": "MESH",
+      "is_hollow_or_concave": true
+    },
+    "wine glass": {
+      "material": "glass",
+      "physics_class": "brittle_rigid",
+      "typical_mass_kg": 0.16,
+      "dimensions_m": {"radius": 0.042, "height": 0.21, "wall_thickness": 0.0018},
+      "collision_shape": "MESH",
+      "is_hollow_or_concave": true,
+      "fracture_threshold_impulse_ns": 0.9
+    },
+    "bowl": {
+      "material": "ceramic",
+      "physics_class": "brittle_rigid",
+      "typical_mass_kg": 0.45,
+      "dimensions_m": {"radius": 0.09, "height": 0.065, "wall_thickness": 0.005},
+      "collision_shape": "MESH",
+      "is_hollow_or_concave": true
+    },
+    "plate": {
+      "material": "ceramic",
+      "physics_class": "brittle_rigid",
+      "typical_mass_kg": 0.55,
+      "dimensions_m": {"radius": 0.135, "height": 0.022, "wall_thickness": 0.006},
+      "collision_shape": "MESH",
+      "is_hollow_or_concave": true
+    },
+    "ramp": {
+      "material": "wood_hard",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 0.0,
+      "dimensions_m": {"length": 2.0, "width": 0.4, "thickness": 0.04},
+      "collision_shape": "BOX",
+      "is_hollow_or_concave": false,
+      "role": "static"
+    },
+    "spiral track": {
+      "material": "copper",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 0.0,
+      "dimensions_m": {"radius": 0.5, "height": 1.2, "wall_thickness": 0.015},
+      "collision_shape": "MESH",
+      "is_hollow_or_concave": true,
+      "role": "static"
+    },
+    "seesaw": {
+      "material": "wood_hard",
+      "physics_class": "articulated_mechanism",
+      "typical_mass_kg": 3.5,
+      "dimensions_m": {"length": 1.6, "width": 0.25, "thickness": 0.04},
+      "collision_shape": "BOX",
+      "joint_type": "HINGE",
+      "joint_limits_deg": [-30.0, 30.0],
+      "is_hollow_or_concave": false
+    },
+    "pendulum": {
+      "material": "steel",
+      "physics_class": "articulated_mechanism",
+      "typical_mass_kg": 1.5,
+      "dimensions_m": {"rod_length": 1.0, "bob_radius": 0.06},
+      "collision_shape": "SPHERE",
+      "joint_type": "HINGE",
+      "is_hollow_or_concave": false
+    },
+    "gear": {
+      "material": "copper",
+      "physics_class": "articulated_mechanism",
+      "typical_mass_kg": 1.2,
+      "dimensions_m": {"radius": 0.15, "thickness": 0.025},
+      "collision_shape": "MESH",
+      "joint_type": "HINGE_MOTOR",
+      "is_hollow_or_concave": true
+    },
+    "door": {
+      "material": "wood_hard",
+      "physics_class": "articulated_mechanism",
+      "typical_mass_kg": 22.0,
+      "dimensions_m": {"width": 0.9, "height": 2.1, "thickness": 0.045},
+      "collision_shape": "BOX",
+      "joint_type": "HINGE",
+      "joint_limits_deg": [0.0, 110.0],
+      "is_hollow_or_concave": false
+    },
+    "curtain": {
+      "material": "silk",
+      "physics_class": "cloth_thin_shell",
+      "typical_mass_kg": 0.45,
+      "dimensions_m": {"width": 2.0, "height": 2.4, "thickness": 0.002},
+      "collision_shape": "MESH",
+      "pin_top_edge": true,
+      "is_hollow_or_concave": false
+    },
+    "flag": {
+      "material": "cotton",
+      "physics_class": "cloth_thin_shell",
+      "typical_mass_kg": 0.25,
+      "dimensions_m": {"width": 1.5, "height": 0.9, "thickness": 0.002},
+      "collision_shape": "MESH",
+      "pin_left_edge": true,
+      "is_hollow_or_concave": false
+    },
+    "trampoline": {
+      "material": "rubber",
+      "physics_class": "deformable_elastic",
+      "typical_mass_kg": 0.0,
+      "dimensions_m": {"radius": 1.2, "height": 0.45},
+      "collision_shape": "MESH",
+      "restitution": 0.88,
+      "spring_k_n_m": 4500.0,
+      "damping_ratio": 0.08,
+      "is_hollow_or_concave": false
+    },
+    "paper airplane": {
+      "material": "paper",
+      "physics_class": "cloth_thin_shell",
+      "typical_mass_kg": 0.0045,
+      "dimensions_m": {"length": 0.22, "wingspan": 0.14, "thickness": 0.0005},
+      "collision_shape": "CONVEX_HULL",
+      "aerodynamic_lift_drag": true,
+      "is_hollow_or_concave": false
+    },
+    "crate": {
+      "material": "wood_hard",
+      "physics_class": "rigid_body",
+      "typical_mass_kg": 18.0,
+      "dimensions_m": {"width": 0.6, "depth": 0.6, "height": 0.6},
+      "collision_shape": "BOX",
+      "is_hollow_or_concave": false
+    },
+    "car": {
+      "material": "steel",
+      "physics_class": "articulated_mechanism",
+      "typical_mass_kg": 1450.0,
+      "dimensions_m": {"length": 4.4, "width": 1.85, "height": 1.45},
+      "collision_shape": "COMPOUND",
+      "joint_type": "WHEEL_SUSPENSION",
+      "is_hollow_or_concave": false
+    },
+    "planet": {
+      "material": "stone",
+      "physics_class": "field_scientific",
+      "typical_mass_kg": 5.972e24,
+      "dimensions_m": {"radius_scaled_scene": 1.0, "physical_radius_m": 6.371e6},
+      "collision_shape": "SPHERE",
+      "governing_law": "newtonian_universal_gravitation",
+      "is_hollow_or_concave": false
+    },
+    "pendulum wave": {
+      "material": "steel",
+      "physics_class": "field_scientific",
+      "typical_mass_kg": 0.5,
+      "dimensions_m": {"bob_radius": 0.03, "length_range_m": [0.4, 1.2]},
+      "collision_shape": "SPHERE",
+      "governing_law": "coupled_harmonic_periods",
+      "is_hollow_or_concave": false
+    },
+    "spring": {
+      "material": "steel",
+      "physics_class": "deformable_elastic",
+      "typical_mass_kg": 0.35,
+      "dimensions_m": {"length": 0.3, "coil_radius": 0.04},
+      "collision_shape": "COMPOUND",
+      "spring_k_n_m": 120.0,
+      "damping_ratio": 0.08,
+      "is_hollow_or_concave": true
+    },
+    "rope bridge": {
+      "material": "rope",
+      "physics_class": "rope_cable",
+      "typical_mass_kg": 25.0,
+      "dimensions_m": {"length": 6.0, "width": 1.0},
+      "collision_shape": "COMPOUND",
+      "joint_type": "CATENARY_CHAIN",
+      "is_hollow_or_concave": false
+    }
+  },
+  "hollow_shape_keywords": [
+    "cup", "mug", "glass", "goblet", "bowl", "plate", "bucket", "bin", "basket",
+    "box_open", "hollow", "tube", "pipe", "funnel", "spiral", "track", "ring",
+    "torus", "arch", "tunnel", "channel", "chute", "trough", "gear", "cog", "jar",
+    "vase", "pot", "pan", "cage", "hoop", "rim"
+  ]
+}

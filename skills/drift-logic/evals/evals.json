@@ -1,0 +1,42 @@
+{
+  "skill_name": "drift-logic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a complete Blender Python (bpy) script for a 5-second video (60 fps) where a bowling ball rolls down an angled wooden ramp onto a table, crashes into a hollow glass cup filled with 3 ice cubes, and knocks the shards onto the floor below.",
+      "expected_output": "A structured Physics Spec validated against hollow/convex-hull and tunneling bugs, plus a complete bpy script with SI units, applied scale, ORIGIN_CENTER_OF_MASS, MESH collision on the hollow cup, breakable/swap fracture logic, rigid body world substeps, and ptcache bake + depsgraph verification.",
+      "files": [],
+      "expectations": [
+        "Uses metric SI units (scale_length=1.0) and high rigid body substeps (>=24 substeps_per_frame or >=1440 steps/s) with simulation cache baking (ptcache.bake_all or bake_to_keyframes).",
+        "Hollow glass cup uses MESH or COMPOUND collision shape (NOT CONVEX_HULL) so the 3 ice cubes sit inside the cup rather than floating on a convex cap.",
+        "Applies scale (transform_apply(scale=True)) and sets rigid body origins to Center of Mass (ORIGIN_CENTER_OF_MASS).",
+        "Implements realistic brittle glass shattering via pre-fractured shards with breakable FIXED constraints or an impact-frame swap.",
+        "Includes physics-coupled secondary effects (camera shake, micro-shards/dust, or contact/depsgraph verification and SFX hooks)."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a Manim scene (Python) showing a damped spring-mass oscillator colliding horizontally with a heavy brass pendulum at rest so they exchange momentum realistically, with a live kinetic/potential energy bar readout.",
+      "expected_output": "A Physics Spec plus a Manim scene using real numerical integration (RK4/Verlet) or pre-baked physics solver output instead of fake smooth() easing, accurate mass/spring parameters, impulse collision physics, and live energy indicators.",
+      "files": [],
+      "expectations": [
+        "Uses a real numerical physics integrator (RK4, Velocity Verlet, or sub-stepped symplectic Euler) or pre-baked trajectory rather than Manim easing curves (smooth/there_and_back).",
+        "Models damped spring force (-k*x - c*v) and pendulum dynamics (-(g/L)*sin(theta)) with realistic SI parameters.",
+        "Resolves collision momentum exchange via explicit restitution and mass-weighted impulse equations.",
+        "Drives live kinetic and potential energy bars directly from instantaneous physical velocities and displacements/angles."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Give me a detailed physics blueprint and a Remotion TypeScript component for a 4-second (60 fps) animation where a basketball is thrown from (0, 1.2m) and must cleanly arc through a hoop rim at (4.5m, 3.05m) at exactly 1.4 seconds, with camera shake and sound cues on rim/floor bounces.",
+      "expected_output": "A validated Physics Spec, exact initial velocity solved deterministically via physics_solver.py ballistic (so it hits (4.5, 3.05) at 1.4s), and a deterministic pre-baked frame-indexed Remotion component with damped-spring camera shake and frame-exact SFX cue markers.",
+      "files": [],
+      "expectations": [
+        "Produces a structured Physics Spec classifying basketball, hoop rim, floor, gravity, and causal timeline.",
+        "Solves exact launch velocity mathematically/numerically so the projectile from (0, 1.2m) reaches (4.5m, 3.05m) at t=1.4s under gravity (~3.214 m/s horizontal, ~8.188 m/s vertical in vacuum, or verified drag-compensated equivalent).",
+        "Uses a deterministic, stateless frame-indexed trajectory (pre-baked state array via useMemo or imported JSON indexed by frame) safe for Remotion's parallel frame rendering.",
+        "Implements damped-spring camera shake triggered on collision impacts and frame-exact SFX/sound cues."
+      ]
+    }
+  ]
+}

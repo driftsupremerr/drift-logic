@@ -22,6 +22,19 @@ class TestMaterialLookup(unittest.TestCase):
         self.assertEqual(res["collision_shape"], "MESH")
         self.assertIn("fracture_threshold_impulse_ns", res["properties"])
 
+    def test_solid_glass_objects_not_hollow_but_tank_is(self) -> None:
+        marble = material_lookup.lookup_object("glass marble")
+        self.assertFalse(marble["is_hollow_or_concave"])
+        self.assertEqual(marble["collision_shape"], "SPHERE")
+
+        domino = material_lookup.lookup_object("glass domino")
+        self.assertFalse(domino["is_hollow_or_concave"])
+        self.assertEqual(domino["collision_shape"], "BOX")
+
+        tank = material_lookup.lookup_object("glass tank")
+        self.assertTrue(tank["is_hollow_or_concave"])
+        self.assertEqual(tank["collision_shape"], "MESH")
+
     def test_compositional_wooden_cup_overrides_material(self) -> None:
         res = material_lookup.lookup_object("wooden cup")
         self.assertEqual(res["matched_preset"], "cup")

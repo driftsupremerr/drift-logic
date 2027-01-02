@@ -707,7 +707,8 @@
     }
   },
   "hollow_shape_keywords": [
-    "cup", "mug", "glass", "goblet", "bowl", "plate", "bucket", "bin", "basket",
+    "cup", "mug", "wine glass", "drinking glass", "tumbler", "goblet", "bowl", "plate",
+    "bucket", "bin", "basket", "tank", "aquarium", "vat", "vessel", "container",
     "box_open", "hollow", "tube", "pipe", "funnel", "spiral", "track", "ring",
     "torus", "arch", "tunnel", "channel", "chute", "trough", "gear", "cog", "jar",
     "vase", "pot", "pan", "cage", "hoop", "rim"
